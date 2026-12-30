@@ -246,6 +246,7 @@ numberToWordsUnicode(1250.5, true);  // "एक हजार दुई सय �
 ```
 
 Pass `true` as the second argument to append `Rupees`/`Paisa` (`रुपैंया`/`पैसा`).
+Zero is written as `Zero` or `सुन्य`. Both functions return `null` for negative or non-finite numbers.
 
 ---
 

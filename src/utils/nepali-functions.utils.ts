@@ -948,8 +948,9 @@ export function numberToWords(
   number: number,
   isCurrency = false,
 ): string | null {
-  const num = Number(number) || 0;
-  if (isNaN(num) || Math.floor(num).toString().length > 13) return null;
+  const num = Number(number);
+  if (!Number.isFinite(num) || num < 0 || Math.floor(num).toString().length > 13)
+    return null;
 
   function convert99ToWords(n: number): string {
     const digitWords = [
@@ -1006,7 +1007,7 @@ export function numberToWords(
     { name: "Hundred", value: 100 },
   ];
 
-  let words = "";
+  let words = num === 0 ? "Zero" : "";
   let remaining = intPart;
 
   for (const unit of units) {
@@ -1034,8 +1035,9 @@ export function numberToWordsUnicode(
   number: number,
   isCurrency = false,
 ): string | null {
-  const num = number || 0;
-  if (isNaN(num) || Math.floor(num).toString().length > 13) return null;
+  const num = Number(number);
+  if (!Number.isFinite(num) || num < 0 || Math.floor(num).toString().length > 13)
+    return null;
 
   const units = [
     "सुन्य",
@@ -1141,7 +1143,7 @@ export function numberToWordsUnicode(
   ];
 
   const numberStr = num.toString();
-  let words = "";
+  let words = num === 0 ? units[0] : "";
   let decimals = 0;
   let decimalWords = "";
 
